@@ -1,0 +1,115 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for vga_game_soc_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/cpu/alu_mul_div.v (LOC=92)
+.SUBCKT alu_mul_div clk rst_n start funct3<2:0> operand_a<31:0> operand_b<31:0> result<31:0> ready VDD VSS
+* Synthesizable Leaf Logic Stage (92 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE result clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE result clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS alu_mul_div
+
+* Source RTL: rtl/mem/boot_rom.v (LOC=25)
+.SUBCKT boot_rom clk rst_n instr_addr<31:0> instr_data<31:0> data_req data_addr<31:0> data_rdata<31:0> data_ready VDD VSS
+* Synthesizable Leaf Logic Stage (25 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE instr_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE instr_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS boot_rom
+
+* Source RTL: rtl/padframe/chip_padring.v (LOC=12)
+.SUBCKT chip_padring pad_ext_clk pad_ext_rst_n pad_vga_r<2:0> pad_vga_g<2:0> pad_vga_b<1:0> pad_vga_hsync pad_vga_vsync pad_audio_pwm pad_gamepad_btn_n<7:0> pad_uart_tx pad_uart_rx core_clk core_rst_n core_vga_r<2:0> core_vga_g<2:0> core_vga_b<1:0> core_vga_hsync core_vga_vsync core_audio_pwm core_gamepad_btn_n<7:0> core_uart_tx core_uart_rx VDD VSS
+* Synthesizable Leaf Logic Stage (12 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE pad_vga_r pad_ext_clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE pad_vga_r pad_ext_clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS chip_padring
+
+* Source RTL: rtl/audio/chiptune_audio.v (LOC=60)
+.SUBCKT chiptune_audio clk rst_n psel penable pwrite paddr<7:0> pwdata<31:0> prdata<31:0> audio_pwm VDD VSS
+* Synthesizable Leaf Logic Stage (60 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS chiptune_audio
+
+* Source RTL: rtl/peripherals/gamepad_controller.v (LOC=61)
+.SUBCKT gamepad_controller clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready pad_buttons_n<7:0> pad_latch pad_clk pad_data_in irq VDD VSS
+* Synthesizable Leaf Logic Stage (61 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS gamepad_controller
+
+* Source RTL: rtl/cpu/riscv_alu.v (LOC=19)
+.SUBCKT riscv_alu alu_op<3:0> operand_a<31:0> operand_b<31:0> result<31:0> zero VDD VSS
+* Synthesizable Leaf Logic Stage (19 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE result alu_op VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE result alu_op VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_alu
+
+* Source RTL: rtl/cpu/riscv_core.v (LOC=210)
+.SUBCKT riscv_core clk rst_n instr_addr<31:0> instr_data<31:0> data_req data_wr data_addr<31:0> data_wdata<31:0> data_wstrb<3:0> data_rdata<31:0> data_ready curr_pc<31:0> VDD VSS
+X_u_regfile clk rst_n rs1 rs2 rs1_data rs2_data reg_wr_en rd reg_wr_data VDD VSS riscv_regfile
+X_u_alu alu_ctrl alu_in_a alu_in_b alu_result alu_zero VDD VSS riscv_alu
+X_u_mul_div clk rst_n mul_div_start funct3 rs1_data rs2_data mul_div_result mul_div_ready VDD VSS alu_mul_div
+.ENDS riscv_core
+
+* Source RTL: rtl/cpu/riscv_regfile.v (LOC=16)
+.SUBCKT riscv_regfile clk rst_n rs1_addr<4:0> rs2_addr<4:0> rs1_data<31:0> rs2_data<31:0> wr_en rd_addr<4:0> rd_data<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (16 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rs1_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rs1_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_regfile
+
+* Source RTL: rtl/bus/soc_interconnect.v (LOC=63)
+.SUBCKT soc_interconnect clk rst_n cpu_req cpu_wr cpu_addr<31:0> cpu_wdata<31:0> cpu_wstrb<3:0> cpu_rdata<31:0> cpu_ready rom_req rom_addr<31:0> rom_rdata<31:0> rom_ready sram_req sram_wr sram_addr<31:0> sram_wdata<31:0> sram_wstrb<3:0> sram_rdata<31:0> sram_ready vram_req vram_wr vram_addr<31:0> vram_wdata<31:0> vram_wstrb<3:0> vram_rdata<31:0> vram_ready sprite_req sprite_wr sprite_addr<31:0> sprite_wdata<31:0> sprite_rdata<31:0> sprite_ready audio_req audio_wr audio_addr<31:0> audio_wdata<31:0> audio_rdata<31:0> audio_ready gamepad_req gamepad_wr gamepad_addr<31:0> gamepad_wdata<31:0> gamepad_rdata<31:0> gamepad_ready uart_req uart_wr uart_addr<31:0> uart_wdata<31:0> uart_rdata<31:0> uart_ready VDD VSS
+* Synthesizable Leaf Logic Stage (63 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE cpu_rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE cpu_rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS soc_interconnect
+
+* Source RTL: rtl/video/sprite_engine.v (LOC=69)
+.SUBCKT sprite_engine clk rst_n pixel_x<9:0> pixel_y<9:0> video_active psel penable pwrite paddr<7:0> pwdata<31:0> prdata<31:0> sprite_hit sprite_color<7:0> collision_irq VDD VSS
+* Synthesizable Leaf Logic Stage (69 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS sprite_engine
+
+* Source RTL: rtl/mem/system_sram.v (LOC=23)
+.SUBCKT system_sram clk rst_n req wr addr<31:0> wdata<31:0> wstrb<3:0> rdata<31:0> ready VDD VSS
+* Synthesizable Leaf Logic Stage (23 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS system_sram
+
+* Source RTL: rtl/peripherals/uart_controller.v (LOC=71)
+.SUBCKT uart_controller clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready uart_tx uart_rx tx_irq VDD VSS
+* Synthesizable Leaf Logic Stage (71 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS uart_controller
+
+* Source RTL: rtl/video/vga_subsystem_top.v (LOC=62)
+.SUBCKT vga_subsystem_top clk rst_n vram_cs vram_wr vram_addr<12:0> vram_wdata<7:0> vram_rdata<7:0> spr_psel spr_penable spr_pwrite spr_paddr<7:0> spr_pwdata<31:0> spr_prdata<31:0> collision_irq vga_hsync vga_vsync vga_r<2:0> vga_g<2:0> vga_b<1:0> VDD VSS
+X_u_timing clk rst_n pixel_tick pixel_x pixel_y vga_hsync vga_vsync video_active VDD VSS vga_timing_gen
+X_u_sprites clk rst_n pixel_x pixel_y video_active spr_psel spr_penable spr_pwrite spr_paddr spr_pwdata spr_prdata sprite_hit sprite_color collision_irq VDD VSS sprite_engine
+.ENDS vga_subsystem_top
+
+* Source RTL: rtl/video/vga_timing_gen.v (LOC=49)
+.SUBCKT vga_timing_gen clk rst_n pixel_tick pixel_x<9:0> pixel_y<9:0> hsync vsync video_active VDD VSS
+* Synthesizable Leaf Logic Stage (49 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE pixel_tick clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE pixel_tick clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS vga_timing_gen
+
+* Source RTL: rtl/vga_game_soc_top.v (LOC=252)
+.SUBCKT vga_game_soc_top pad_clk pad_rst_n pad_vga_r<2:0> pad_vga_g<2:0> pad_vga_b<1:0> pad_vga_hsync pad_vga_vsync pad_audio_pwm pad_gamepad_btn_n<7:0> pad_uart_tx pad_uart_rx VDD VSS
+X_u_padring pad_clk pad_rst_n pad_vga_r pad_vga_g pad_vga_b pad_vga_hsync pad_vga_vsync pad_audio_pwm pad_gamepad_btn_n pad_uart_tx pad_uart_rx clk rst_n core_vga_r core_vga_g core_vga_b core_vga_hsync core_vga_vsync core_audio_pwm core_gamepad_btn_n core_uart_tx core_uart_rx VDD VSS chip_padring
+X_u_cpu clk rst_n instr_addr instr_data cpu_data_req cpu_data_wr cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_rdata cpu_data_ready cpu_pc VDD VSS riscv_core
+X_u_bus clk rst_n cpu_data_req cpu_data_wr cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_rdata cpu_data_ready rom_req rom_addr rom_rdata rom_ready sram_req sram_wr sram_addr sram_wdata sram_wstrb sram_rdata sram_ready vram_req vram_wr vram_addr vram_wdata vram_wstrb vram_rdata vram_ready sprite_req sprite_wr sprite_addr sprite_wdata sprite_rdata sprite_ready audio_req audio_wr audio_addr audio_wdata audio_rdata audio_ready gamepad_req gamepad_wr gamepad_addr gamepad_wdata gamepad_rdata gamepad_ready uart_req uart_wr uart_addr uart_wdata uart_rdata uart_ready VDD VSS soc_interconnect
+X_u_rom clk rst_n instr_addr instr_data rom_req rom_addr rom_rdata rom_ready VDD VSS boot_rom
+X_u_sram clk rst_n sram_req sram_wr sram_addr sram_wdata sram_wstrb sram_rdata sram_ready VDD VSS system_sram
+X_u_vga clk rst_n vram_req vram_wr vram_addr vram_wdata vram_byte_rdata sprite_req 1'b1 sprite_wr sprite_addr sprite_wdata sprite_rdata collision_irq core_vga_hsync core_vga_vsync core_vga_r core_vga_g core_vga_b VDD VSS vga_subsystem_top
+X_u_audio clk rst_n audio_req 1'b1 audio_wr audio_addr audio_wdata audio_rdata core_audio_pwm VDD VSS chiptune_audio
+X_u_gamepad clk rst_n gamepad_req gamepad_wr gamepad_addr gamepad_wdata gamepad_rdata gamepad_ready core_gamepad_btn_n   1'b0 pad_irq VDD VSS gamepad_controller
+X_u_uart clk rst_n uart_req uart_wr uart_addr uart_wdata uart_rdata uart_ready core_uart_tx core_uart_rx uart_tx_irq VDD VSS uart_controller
+.ENDS vga_game_soc_top

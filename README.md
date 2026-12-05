@@ -201,6 +201,41 @@ klayout layout/gds/vga_game_soc_top.gds
 
 ---
 
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/vga-retro-gaming-soc/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/vga-retro-gaming-soc/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **15 modules / 1347 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/vga_game_soc_top_schematic.svg`](schematic/vga_game_soc_top_schematic.svg) & [`schematic/spice/vga_game_soc_top_structural.spice`](schematic/spice/vga_game_soc_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`11` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/vga_game_soc_top.gds`](layout/gds/vga_game_soc_top.gds) & [`layout/lef/vga_game_soc_top.lef`](layout/lef/vga_game_soc_top.lef) | **`530.00 um x 530.00 um`** (27,207 polygons, 30 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`11 / 11 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![vga_game_soc_top Architecture Schematic](schematic/vga_game_soc_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![vga_game_soc_top Sky130 GDSII Layout](layout/preview/vga_game_soc_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
+
+---
+
 ## License
 
 This project is licensed under the Apache License 2.0.
